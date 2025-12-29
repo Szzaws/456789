@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجوزاتي - Rose Chalets</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#7a2c47;--bg:#fafafa}
+body{margin:0;font-family:"Cairo",sans-serif;background:var(--bg);}
+header{position:fixed;top:0;width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:18px 30px;z-index:100;border-bottom:1px solid rgba(0,0,0,.06);}
+.logo{font-family:"Playfair Display",serif;font-size:24px;color:var(--pink);}
+.menu-btn{font-size:26px;cursor:pointer;color:var(--pink);}
+.side-menu{position:fixed;top:0;right:-320px;width:320px;height:100%;background:rgba(255,255,255,.95);backdrop-filter:blur(18px);padding:60px 35px;transition:.5s;z-index:200;box-shadow:-20px 0 60px rgba(0,0,0,.15);}
+.side-menu h3{font-family:"Playfair Display",serif;color:var(--pink);margin-bottom:45px;font-size:22px;}
+.side-menu a{display:block;color:#333;text-decoration:none;margin-bottom:28px;font-size:17px;}
+section{padding:120px 25px;max-width:1250px;margin:auto;}
+h2{font-family:"Playfair Display",serif;color:var(--pink);text-align:center;margin-bottom:50px;font-size:32px;}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 25px 50px rgba(0,0,0,.1);border-radius:20px;overflow:hidden;}
+th,td{padding:18px;text-align:center;border-bottom:1px solid #eee;font-size:15px;}
+th{background:var(--pink);color:#fff;font-family:"Playfair Display",serif;}
+tr:last-child td{border-bottom:none;}
+@media(max-width:900px){th,td{font-size:13px;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ROSE CHALETS</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<div class="side-menu" id="menu">
+  <h3>القائمة</h3>
+  <a href="index.html">الرئيسية</a>
+  <a href="#">الشاليهات</a>
+  <a href="bookings.html">الحجوزات</a>
+  <a href="#">تواصل معنا</a>
+</div>
+
+<section>
+  <h2>الحجوزات الحالية</h2>
+  <table id="bookingTable">
+    <thead>
+      <tr>
+        <th>الاسم</th>
+        <th>رقم الهوية</th>
+        <th>الجوال</th>
+        <th>عدد الليالي</th>
+        <th>عدد الأشخاص</th>
+        <th>وقت الحجز</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- سيتم إضافة الحجوزات هنا -->
+    </tbody>
+  </table>
+</section>
+
+<script>
+const scriptJSON = "PASTE_WEB_APP_JSON_URL_HERE"; // رابط Web App JSON
+
+function toggleMenu(){
+  const menu=document.getElementById("menu");
+  menu.style.right = menu.style.right==="0px" ? "-320px" : "0px";
+}
+
+async function loadBookings(){
+  try{
+    const response = await fetch(scriptJSON);
+    const data = await response.json();
+    const tbody = document.getElementById("bookingTable").querySelector("tbody");
+    tbody.innerHTML = "";
+    data.forEach(item=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML=`
+        <td>${item.name}</td>
+        <td>${item.id}</td>
+        <td>${item.phone}</td>
+        <td>${item.nights}</td>
+        <td>${item.guests}</td>
+        <td>${item.timestamp}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }catch(err){
+    console.error("خطأ في تحميل الحجوزات:",err);
+  }
+}
+
+window.onload=loadBookings;
+</script>
+
+</body>
+</html>
